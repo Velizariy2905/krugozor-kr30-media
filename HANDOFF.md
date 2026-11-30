@@ -1,4 +1,11 @@
-# KR30/KR31 handoff (written 2026-11-30 ~13:30 Europe/Brussels)
+# KR30/KR31 handoff (written 2026-11-30 ~13:30, updated 14:10 Europe/Brussels)
+
+**STATUS 14:10:** steps 1–7 of "Pending" are DONE in the original session.
+- Identity is verified and bound; the website is OK.
+- Containers were tested (FINISHED, not published).
+- D18 = original.
+- Scheduled tasks trig_01DphvMAJ65cYvDmtYTKUJCQ, trig_01GRn2znQt4QvTCd5VMKdDK1, trig_019bw1FBj5jMNd69qRkoDa2n and trig_01XYpLAVQnpzUxf2YA78wzMs fire into session_01R2MF2qmEbmASkG8NsLxs14.
+- Only steps 8 (weekly reports) and 9 (STOP) remain ongoing.
 
 This note lets a new Claude session continue the Krugozor KR30 Instagram campaign automation. The owner communicates in **Bulgarian**; reply in Bulgarian.
 
