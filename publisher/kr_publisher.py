@@ -300,6 +300,15 @@ def cmd_insights(a, manifest):
             acct[metric] = r["data"][0].get("total_value", {}).get("value") if r.get("data") else None
         except ApiError:
             acct[metric] = None
+    for key, bd in (("reach_by_follow_type", "follow_type"), ("reach_by_media_product_type", "media_product_type")):
+        try:
+            since = int(datetime.fromisoformat(day + "T00:00:00+01:00").timestamp())
+            r = call("GET", f"/{IG}/insights", {"metric": "reach", "period": "day", "metric_type": "total_value",
+                                                 "breakdown": bd, "since": since, "until": since + 86400})
+            res = (r.get("data") or [{}])[0].get("total_value", {}).get("breakdowns", [{}])[0].get("results", [])
+            acct[key] = {"/".join(x["dimension_values"]): x["value"] for x in res}
+        except ApiError:
+            acct[key] = None
     out = dict(date=day, collected_utc=datetime.now(timezone.utc).isoformat(timespec="seconds"), items=rows, account=acct)
     save(os.path.join(STATE, f"insights_{day}.json"), out)
     print(json.dumps(out, ensure_ascii=False, indent=1))
