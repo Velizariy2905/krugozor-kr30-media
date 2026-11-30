@@ -502,22 +502,20 @@
    "format": "story",
    "slot_utc": "2026-12-17T16:30:00+00:00",
    "slot_brussels": "2026-12-17T17:30:00+01:00",
-   "asset": "replacements/D18_story_EUR.jpg",
+   "asset": "stories/D18.jpg",
    "caption": "",
-   "approval": "PENDING_OWNER_APPROVAL",
-   "original_asset": "stories/D18.jpg",
-   "sha256": "d9598cac46d71d08871c6ef09d0b041c9f1dcc109be44cff870a7431ffeb109a"
+   "approval": "APPROVED",
+   "sha256": "44641859e67837a187a545649f0fde0df4923406858f71dc4f2647f3cf83cae0"
   },
   {
    "id": "D18_IG_REEL",
    "format": "reel",
    "slot_utc": "2026-12-17T19:00:00+00:00",
    "slot_brussels": "2026-12-17T20:00:00+01:00",
-   "asset": "replacements/D18_reel_EUR.mp4",
-   "caption": "Без Google. Само ти и въпросът.\nАко 3 еднакви тетрадки струват 9 €, колко струват 7?\n\nИзпрати на приятел, който обича викторини. Още в krugozor.eu.\n\n#кръгозор #общакултура #викторина #логика",
-   "approval": "PENDING_OWNER_APPROVAL",
-   "original_asset": "reels/D18.mp4",
-   "sha256": "8a0895bdea52d0ee80c369675d481b66b8fa8d5f66a341dae597dff77818c33e"
+   "asset": "reels/D18.mp4",
+   "caption": "Без Google. Само ти и въпросът.\nАко 3 еднакви тетрадки струват 9 лв., колко струват 7?\n\nИзпрати на приятел, който обича викторини. Още в krugozor.eu.\n\n#кръгозор #общакултура #викторина #логика",
+   "approval": "APPROVED",
+   "sha256": "6a2ae7d3de6233b2a0e3601bd70c144d84c79bf28f7e3fb5bbe48c4dec6da805"
   },
   {
    "id": "D19_IG_POST",
