@@ -25,6 +25,10 @@ from datetime import datetime, timezone, timedelta
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 API = os.environ.get("KR_API_BASE", "https://graph.instagram.com/v23.0")
+# "me" for Instagram Login tokens (graph.instagram.com); the numeric IG business account id for
+# Facebook/Unified Login tokens (graph.facebook.com), e.g. KR_IG_USER_ID=1784...
+IG = os.environ.get("KR_IG_USER_ID", "me")
+IDF = "user_id" if IG == "me" else "id"
 MEDIA_BASE = os.environ.get("KR_MEDIA_BASE_URL", "")      # approved public HTTPS host for media files
 STATE = os.environ.get("KR_STATE_DIR", os.path.join(HERE, "state"))
 MANIFEST = os.environ.get("KR_MANIFEST", os.path.join(HERE, "manifest_kr31.json"))
@@ -96,28 +100,28 @@ def stopped():
 
 
 def identity_ok(manifest):
-    me = call("GET", "/me", {"fields": "user_id,username,account_type,website"})
+    me = call("GET", f"/{IG}", {"fields": f"{IDF},username,website"})
     allow = load(os.path.join(STATE, "allowlist.json"), None)
     if allow is None:
         print("ALLOWLIST NOT BOUND. Run `verify --bind` after owner confirms the account.")
         return False, me
-    if str(me.get("user_id")) != str(allow["ig_user_id"]) or me.get("username") != allow["username"]:
-        log_event("-", "ACCOUNT_MISMATCH", seen_user=mask(me.get("user_id")), seen_username=me.get("username"))
+    if str(me.get(IDF)) != str(allow["ig_user_id"]) or me.get("username") != allow["username"]:
+        log_event("-", "ACCOUNT_MISMATCH", seen_user=mask(me.get(IDF)), seen_username=me.get("username"))
         open(os.path.join(STATE, "STOP"), "w").write("auto-stop: account mismatch\n")
         return False, me
     return True, me
 
 
 def cmd_verify(a, manifest):
-    me = call("GET", "/me", {"fields": "user_id,username,account_type,website,media_count"})
-    out = dict(username=me.get("username"), user_id_masked=mask(me.get("user_id")), account_type=me.get("account_type"),
+    me = call("GET", f"/{IG}", {"fields": f"{IDF},username,website,media_count"})
+    out = dict(username=me.get("username"), user_id_masked=mask(me.get(IDF)), account_type=me.get("account_type"),
                website=me.get("website"), website_matches_approved=(me.get("website") == APPROVED_BIO),
                expected_username=manifest["account_allowlist"]["username"])
     print(json.dumps(out, ensure_ascii=False, indent=1))
     if a.bind:
         if me.get("username") != manifest["account_allowlist"]["username"]:
             sys.exit("REFUSING to bind: username differs from owner-confirmed username")
-        save(os.path.join(STATE, "allowlist.json"), dict(ig_user_id=str(me["user_id"]), username=me["username"],
+        save(os.path.join(STATE, "allowlist.json"), dict(ig_user_id=str(me[IDF]), username=me["username"],
                                                           bound_at=datetime.now(timezone.utc).isoformat()))
         print("allowlist bound")
 
@@ -138,7 +142,7 @@ def create_container(it):
         p.update(video_url=media_url(it["asset"]), media_type="REELS", caption=it["caption"], share_to_feed="true")
     else:
         raise ApiError("unknown format " + it["format"])
-    return call("POST", "/me/media", p)["id"]
+    return call("POST", f"/{IG}/media", p)["id"]
 
 
 def wait_ready(cid):
@@ -159,7 +163,7 @@ def wait_ready(cid):
 
 def find_remote(it, since):
     """Look for an already-published item on the account (duplicate guard)."""
-    edge = "/me/stories" if it["format"] == "story" else "/me/media"
+    edge = f"/{IG}/stories" if it["format"] == "story" else f"/{IG}/media"
     res = call("GET", edge, {"fields": "id,caption,media_product_type,timestamp,permalink", "limit": 50})
     want = (it.get("caption") or "").strip()[:80]
     ptype = {"post": "FEED", "reel": "REELS", "story": "STORY"}[it["format"]]
@@ -200,7 +204,7 @@ def publish_item(it, st, now_fn):
         rec["status"] = "CANCELLED_BY_OWNER"; log_event(it["id"], "STOP_BEFORE_PUBLISH"); return
     rec["status"] = "IN_FLIGHT"
     try:
-        res = call("POST", "/me/media_publish", {"creation_id": cid})
+        res = call("POST", f"/{IG}/media_publish", {"creation_id": cid})
     except ApiError as e:
         rec["status"] = "AMBIGUOUS" if e.ambiguous else "FAILED_RETRYABLE"
         rec["last_error"] = str(e)[:300]; log_event(it["id"], "PUBLISH_ERROR", error=str(e)[:300], ambiguous=e.ambiguous); return
@@ -278,7 +282,7 @@ def cmd_insights(a, manifest):
     for metric in ("reach", "profile_views", "follows_and_unfollows", "website_clicks", "accounts_engaged"):
         try:
             since = int(datetime.fromisoformat(day + "T00:00:00+01:00").timestamp())
-            r = call("GET", "/me/insights", {"metric": metric, "period": "day", "metric_type": "total_value",
+            r = call("GET", f"/{IG}/insights", {"metric": metric, "period": "day", "metric_type": "total_value",
                                               "since": since, "until": since + 86400})
             acct[metric] = r["data"][0].get("total_value", {}).get("value") if r.get("data") else None
         except ApiError:
@@ -286,6 +290,20 @@ def cmd_insights(a, manifest):
     out = dict(date=day, collected_utc=datetime.now(timezone.utc).isoformat(timespec="seconds"), items=rows, account=acct)
     save(os.path.join(STATE, f"insights_{day}.json"), out)
     print(json.dumps(out, ensure_ascii=False, indent=1))
+
+
+def cmd_discover(a, manifest):
+    """Facebook/Unified-login tokens: list Instagram business accounts reachable by the token."""
+    found = []
+    for path, params in (("/me/accounts", {"fields": "name,instagram_business_account{id,username}"}),):
+        try:
+            for pg in call("GET", path, params).get("data", []):
+                iba = pg.get("instagram_business_account")
+                if iba:
+                    found.append(dict(page=pg.get("name"), ig_username=iba.get("username"), ig_id_masked=mask(iba.get("id"))))
+        except ApiError as e:
+            print("discover:", path, str(e)[:200])
+    print(json.dumps(found, ensure_ascii=False, indent=1))
 
 
 def cmd_status(a, manifest):
@@ -303,11 +321,12 @@ def main():
     sub.add_parser("reconcile")
     i = sub.add_parser("insights"); i.add_argument("--date")
     sub.add_parser("status")
+    sub.add_parser("discover")
     a = ap.parse_args()
     os.makedirs(STATE, exist_ok=True)
     manifest = load(MANIFEST, None)
     {"verify": cmd_verify, "run-slot": cmd_run_slot, "reconcile": cmd_reconcile,
-     "insights": cmd_insights, "status": cmd_status}[a.cmd](a, manifest)
+     "insights": cmd_insights, "status": cmd_status, "discover": cmd_discover}[a.cmd](a, manifest)
 
 
 if __name__ == "__main__":
