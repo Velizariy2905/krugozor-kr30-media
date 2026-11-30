@@ -1,0 +1,52 @@
+{
+ "D01_IG_REEL": {
+  "status": "VERIFIED",
+  "media_id": "17915055333475721",
+  "permalink": "https://www.instagram.com/reel/DgYG4FRFZE6/",
+  "actual_utc": "2026-11-30T19:01:32+0000",
+  "slot_brussels": "2026-11-30T20:00:00+01:00",
+  "published_by": "owner via Meta Business Suite (manual)",
+  "insights_2026-11-30T21:38": {
+   "reach": 111,
+   "likes": 2,
+   "comments": 0,
+   "shares": 0,
+   "saved": 0,
+   "total_interactions": 3,
+   "views": 148
+  }
+ },
+ "D01_IG_STORY": {
+  "status": "VERIFIED",
+  "media_id": "18614914105070758",
+  "permalink": "https://www.instagram.com/stories/krugozor.eu/4042015564406273146",
+  "actual_utc": "2026-11-30T19:10:28+0000",
+  "slot_brussels": "2026-11-30T20:10:00+01:00",
+  "published_by": "owner via Meta Business Suite (manual)",
+  "insights_2026-11-30T21:38": {
+   "reach": null,
+   "replies": null,
+   "shares": null,
+   "total_interactions": null,
+   "views": null,
+   "navigation": null
+  }
+ },
+ "D01_IG_POST": {
+  "status": "VERIFIED",
+  "media_id": "17884250976631483",
+  "permalink": "https://www.instagram.com/p/DgYKMJhHKEM/",
+  "actual_utc": "2026-11-30T19:30:08+0000",
+  "slot_brussels": "2026-11-30T20:30:00+01:00",
+  "published_by": "owner via Meta Business Suite (manual)",
+  "insights_2026-11-30T21:38": {
+   "reach": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "saved": 0,
+   "total_interactions": 0,
+   "views": 1
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "date": "2026-11-30",
+ "collected_utc": "2026-11-30T20:38:27+00:00",
+ "items": [],
+ "account": {
+  "reach": 112,
+  "profile_views": 6,
+  "follows_and_unfollows": null,
+  "website_clicks": 0,
+  "accounts_engaged": 2,
+  "reach_by_follow_type": {
+   "FOLLOWER": 4,
+   "NON_FOLLOWER": 108
+  },
+  "reach_by_media_product_type": {
+   "REEL": 111,
+   "POST": 3
+  }
+ }
+}
