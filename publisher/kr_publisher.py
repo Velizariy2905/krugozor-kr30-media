@@ -31,6 +31,8 @@ IG = os.environ.get("KR_IG_USER_ID", "me")
 IDF = "user_id" if IG == "me" else "id"
 MEDIA_BASE = os.environ.get("KR_MEDIA_BASE_URL", "")      # approved public HTTPS host for media files
 STATE = os.environ.get("KR_STATE_DIR", os.path.join(HERE, "state"))
+# Global state dir: holds allowlist.json and the global STOP (KR30 STOP). Defaults to STATE.
+GLOBAL_STATE = os.environ.get("KR_GLOBAL_STATE_DIR", STATE)
 MANIFEST = os.environ.get("KR_MANIFEST", os.path.join(HERE, "manifest_kr31.json"))
 APPROVED_BIO = "https://krugozor.eu/?utm_source=instagram&utm_medium=organic_social&utm_campaign=kr30&utm_content=bio"
 GRACE = timedelta(minutes=int(os.environ.get("KR_GRACE_MIN", "20")))
@@ -96,18 +98,19 @@ def mask(s):
 
 
 def stopped():
-    return os.path.exists(os.path.join(STATE, "STOP"))
+    """Namespace STOP (e.g. KR32 STOP) or global STOP (KR30 STOP) both halt publishing."""
+    return os.path.exists(os.path.join(STATE, "STOP")) or os.path.exists(os.path.join(GLOBAL_STATE, "STOP"))
 
 
 def identity_ok(manifest):
     me = call("GET", f"/{IG}", {"fields": f"{IDF},username,website"})
-    allow = load(os.path.join(STATE, "allowlist.json"), None)
+    allow = load(os.path.join(GLOBAL_STATE, "allowlist.json"), None)
     if allow is None:
         print("ALLOWLIST NOT BOUND. Run `verify --bind` after owner confirms the account.")
         return False, me
     if str(me.get(IDF)) != str(allow["ig_user_id"]) or me.get("username") != allow["username"]:
         log_event("-", "ACCOUNT_MISMATCH", seen_user=mask(me.get(IDF)), seen_username=me.get("username"))
-        open(os.path.join(STATE, "STOP"), "w").write("auto-stop: account mismatch\n")
+        open(os.path.join(GLOBAL_STATE, "STOP"), "w").write("auto-stop: account mismatch\n")
         return False, me
     return True, me
 
@@ -121,7 +124,7 @@ def cmd_verify(a, manifest):
     if a.bind:
         if me.get("username") != manifest["account_allowlist"]["username"]:
             sys.exit("REFUSING to bind: username differs from owner-confirmed username")
-        save(os.path.join(STATE, "allowlist.json"), dict(ig_user_id=str(me[IDF]), username=me["username"],
+        save(os.path.join(GLOBAL_STATE, "allowlist.json"), dict(ig_user_id=str(me[IDF]), username=me["username"],
                                                           bound_at=datetime.now(timezone.utc).isoformat()))
         print("allowlist bound")
 
@@ -140,6 +143,15 @@ def create_container(it):
         p.update(image_url=media_url(it["asset"]), media_type="STORIES")
     elif it["format"] == "reel":
         p.update(video_url=media_url(it["asset"]), media_type="REELS", caption=it["caption"], share_to_feed="true")
+    elif it["format"] == "carousel":
+        # ordered children first, each must be FINISHED, then the parent container
+        kids = []
+        for a in it["assets"]:
+            cid = call("POST", f"/{IG}/media", {"image_url": media_url(a), "is_carousel_item": "true"})["id"]
+            wait_ready(cid); kids.append(cid)
+        if len(kids) != len(it["assets"]) or not 2 <= len(kids) <= 10:
+            raise ApiError("carousel child count mismatch")
+        p.update(media_type="CAROUSEL", children=",".join(kids), caption=it["caption"])
     else:
         raise ApiError("unknown format " + it["format"])
     return call("POST", f"/{IG}/media", p)["id"]
@@ -166,7 +178,7 @@ def find_remote(it, since):
     edge = f"/{IG}/stories" if it["format"] == "story" else f"/{IG}/media"
     res = call("GET", edge, {"fields": "id,caption,media_product_type,timestamp,permalink", "limit": 50})
     want = (it.get("caption") or "").strip()[:80]
-    ptype = {"post": "FEED", "reel": "REELS", "story": "STORY"}[it["format"]]
+    ptype = {"post": "FEED", "carousel": "FEED", "reel": "REELS", "story": "STORY"}[it["format"]]
     for m in res.get("data", []):
         ts = datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
         if ts < since or m.get("media_product_type") != ptype:
@@ -259,7 +271,8 @@ def cmd_reconcile(a, manifest):
 
 INSIGHTS = {"post": "reach,likes,comments,shares,saved,total_interactions,views",
             "reel": "reach,likes,comments,shares,saved,total_interactions,views",
-            "story": "reach,replies,shares,total_interactions,views,navigation"}
+            "story": "reach,replies,shares,total_interactions,views,navigation",
+            "carousel": "reach,likes,comments,shares,saved,total_interactions,views"}
 
 
 def cmd_insights(a, manifest):

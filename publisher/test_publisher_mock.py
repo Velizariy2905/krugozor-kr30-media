@@ -66,8 +66,8 @@ P.cmd_reconcile(A(),M); check('reconcile finds it', state()['D02_IG_STORY']['sta
 # 5 missed: wake at 20:45 for 20:00 reel
 run('2026-12-01T20:45:00+01:00'); check('late -> MISSED, not published', state()['D02_IG_REEL']['status']=='MISSED' and len(S['media'])==2)
 # 6 D18 pending approval
-run('2026-12-17T20:00:00+01:00'); s=state(); check('D18 reel blocked pending approval', s['D18_IG_REEL']['status']=='BLOCKED_PENDING_APPROVAL')
-check('no catch-up of D03..D17', all(s.get(f'D{d:02d}_IG_POST',{}).get('status') in (None,'MISSED') for d in range(3,18)) and len(S['media'])==2)
+run('2026-12-17T20:00:00+01:00'); s=state(); check('D18 reel (owner-approved original) published at its own slot', s['D18_IG_REEL']['status']=='VERIFIED' and s['D18_IG_REEL']['media_id'])
+check('no catch-up of D03..D17', all(s.get(f'D{d:02d}_IG_POST',{}).get('status') in (None,'MISSED') for d in range(3,18)) and len(S['media'])==3)
 # 7 STOP
 open(st+'/STOP','w').write('x'); run('2026-12-18T12:30:00+01:00'); check('STOP blocks', 'D19_IG_POST' not in state()); os.remove(st+'/STOP')
 # 8 account mismatch
@@ -80,7 +80,7 @@ qs=[c['q'] for c in S['containers'].values()]
 check('post uses image_url+caption', 'image_url' in qs[0] and qs[0]['image_url'].endswith('posts/D02.jpg') and qs[0]['caption'].startswith(M['items'][0]['caption'][:20]))
 check('story media_type STORIES', qs[1].get('media_type')=='STORIES')
 # 10 end of campaign
-run('2026-12-30T12:30:00+01:00'); check('after end nothing', len(S['media'])==2)
+run('2026-12-30T12:30:00+01:00'); check('after end nothing', len(S['media'])==3)
 # 11 insights
 a=A();a.date='2026-12-01'; P.cmd_insights(a,M); check('insights file', os.path.exists(st+'/insights_2026-12-01.json'))
 print('SUMMARY',sum(r[1] for r in res),'/',len(res))
