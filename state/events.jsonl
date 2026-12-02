@@ -6,3 +6,5 @@
 {"ts": "2026-12-01T19:00:09+00:00", "id": "D02_IG_REEL", "event": "PUBLISHED_VERIFIED", "media_id": "18008760549007757", "permalink": "https://www.instagram.com/reel/Dgap-7_RO36/"}
 {"ts": "2026-12-02T11:16:45+00:00", "id": "D03_IG_POST", "event": "CONTAINER_CREATED", "container": "17880452892594768"}
 {"ts": "2026-12-02T11:30:05+00:00", "id": "D03_IG_POST", "event": "PUBLISHED_VERIFIED", "media_id": "17914107525570252", "permalink": "https://www.instagram.com/p/DgcbUAXEfYa/"}
+{"ts": "2026-12-02T16:16:20+00:00", "id": "D03_IG_STORY", "event": "CONTAINER_CREATED", "container": "17880504048594768"}
+{"ts": "2026-12-02T16:30:05+00:00", "id": "D03_IG_STORY", "event": "PUBLISHED_VERIFIED", "media_id": "18140146135644652", "permalink": "https://www.instagram.com/stories/krugozor.eu/4043377468027349892"}
