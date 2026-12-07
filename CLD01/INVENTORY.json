@@ -1,0 +1,80 @@
+{
+  "package": "CLD01",
+  "date": "2026-12-07",
+  "repo": "velizariy2905/krugozor-kr30-media",
+  "branch": "claude/hopeful-wozniak-07k3sj",
+  "environment": {
+    "os": "Ubuntu 24.04.5 LTS (x86_64, kernel 6.18)",
+    "claude_code": "2.1.337",
+    "node": "22.23.5",
+    "python": "3.13.18",
+    "cpus": 4,
+    "ram": "15 GiB",
+    "disk_free": "60 GB",
+    "type": "Claude Code cloud container (ephemeral)",
+    "network": "limited allowlist via agent proxy"
+  },
+  "initial": {
+    "CLAUDE.md": false,
+    "AGENTS.md": false,
+    ".claude/": false,
+    "project_skills": 0,
+    "agents": 0,
+    "project_hooks": 0,
+    "mcp_servers": 0,
+    "marketplaces": [
+      "anthropic-plugin-directory (built-in)"
+    ],
+    "plugins_enabled": 0,
+    "memory_notes": 0,
+    "tests": {
+      "test_publisher_mock": "17/17",
+      "test_kr32_mock": "10/10"
+    }
+  },
+  "final": {
+    "CLAUDE.md": true,
+    "AGENTS.md": true,
+    "project_skills": 30,
+    "agents": 5,
+    "project_hooks": 2,
+    "mcp_servers": [
+      "playwright (project)"
+    ],
+    "marketplaces": [
+      "anthropic-plugin-directory",
+      "claude-plugins-official"
+    ],
+    "plugins_installed": 16,
+    "plugins_enabled": 12,
+    "memory_notes": 2,
+    "cli_tools_added": [
+      "detect-secrets 1.5.0",
+      "shellcheck",
+      "pre-commit 4.7.0",
+      "bandit 1.9.4",
+      "pip-audit 2.10.1",
+      "typescript-language-server"
+    ],
+    "tests": {
+      "test_publisher_mock": "17/17",
+      "test_kr32_mock": "10/10"
+    }
+  },
+  "files": {
+    "plugins": "CLD01/PLUGINS.csv",
+    "skills": "CLD01/SKILLS.csv",
+    "mcp": "CLD01/MCP.csv",
+    "agents": "CLD01/AGENTS.json",
+    "hooks": "CLD01/HOOKS.json"
+  },
+  "status_counts": {
+    "INSTALLED AND VERIFIED": 14,
+    "REQUIRES OWNER APPROVAL": 3,
+    "NOT NECESSARY": 6,
+    "ALREADY AVAILABLE": 5,
+    "REQUIRES AUTHENTICATION": 14,
+    "INCOMPATIBLE": 1,
+    "CONFIGURED": 37
+  }
+}

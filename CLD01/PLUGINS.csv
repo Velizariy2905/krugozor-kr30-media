@@ -1,0 +1,24 @@
+plugin,domain,status,state,notes
+frontend-design,Frontend,INSTALLED AND VERIFIED,enabled,Anthropic official; production-grade UI skill
+code-review,Code review,INSTALLED AND VERIFIED,enabled,Anthropic official; multi-agent PR review
+pr-review-toolkit,Code review / testing,INSTALLED AND VERIFIED,enabled,Anthropic official
+commit-commands,Git,INSTALLED AND VERIFIED,enabled,"Anthropic official; /commit, /commit-push-pr"
+feature-dev,Software engineering,INSTALLED AND VERIFIED,enabled,Anthropic official; explore/architect/review agents
+claude-md-management,Documentation / memory,INSTALLED AND VERIFIED,enabled,Anthropic official
+claude-code-setup,Environment,INSTALLED AND VERIFIED,enabled,Anthropic official; recommends automations
+code-simplifier,Code quality,INSTALLED AND VERIFIED,enabled,Anthropic official
+skill-creator,Skills,INSTALLED AND VERIFIED,enabled,Anthropic official; create/eval skills
+plugin-dev,Plugins,INSTALLED AND VERIFIED,enabled,Anthropic official
+pyright-lsp,Python,INSTALLED AND VERIFIED,enabled,pyright-langserver 1.1.414 present
+typescript-lsp,TypeScript/JavaScript,INSTALLED AND VERIFIED,enabled,typescript-language-server installed globally (npm)
+playwright,Browser automation,INSTALLED AND VERIFIED,disabled (replaced),Default launch fails as root; replaced by project .mcp.json launcher (verified 25 tools + navigate)
+security-guidance,Security,REQUIRES OWNER APPROVAL,disabled,Stop-hook runs LLM review via Agent SDK = extra token spend; enable with owner approval
+hookify,Hooks,NOT NECESSARY,disabled,No-op without rules; adds a hook to every tool call. Enable when rules are wanted
+context7,Documentation,REQUIRES OWNER APPROVAL,disabled,Host mcp.context7.com refused by environment network policy (proxy 403)
+github,Git and GitHub,ALREADY AVAILABLE,not installed,gh api (REST) is proxy-authenticated; plugin needs a GitHub PAT
+figma,Figma,REQUIRES AUTHENTICATION,not installed,OAuth to Figma
+supabase,Database,REQUIRES AUTHENTICATION,not installed,Supabase account token
+sentry,Error monitoring,REQUIRES AUTHENTICATION,not installed,Sentry OAuth
+vercel / cloudflare,DevOps / hosting,REQUIRES AUTHENTICATION,not installed,Account auth; install per project when chosen
+semgrep,Security,REQUIRES AUTHENTICATION,not installed,Semgrep login; bandit + detect-secrets used locally instead
+lighthouse (CLI),Performance / SEO,NOT NECESSARY,not installed,Install per web project: npx lighthouse --chrome-flags=--headless (Chromium at /opt/pw-browsers)

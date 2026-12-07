@@ -1,0 +1,114 @@
+{
+  "package": "CLD01",
+  "core_agents": {
+    "architect": {
+      "file": ".claude/agents/architect.md",
+      "description": "Architecture, planning, research and product scoping. Use before large builds, for stack choices, ADRs, PRDs and cross-agent (Hermes) protocols. Read-only on code.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "WebFetch",
+        "WebSearch"
+      ],
+      "model": "opus",
+      "skills": [
+        "cld-arch",
+        "cld-research",
+        "cld-product",
+        "cld-hermes"
+      ],
+      "status": "CONFIGURED"
+    },
+    "engineer": {
+      "file": ".claude/agents/engineer.md",
+      "description": "Implementation: frontend, backend, APIs, data, DevOps, automation, debugging and environment fixes. Use to write or change code.",
+      "tools": [
+        "Read",
+        "Edit",
+        "Write",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "model": "inherit",
+      "skills": [
+        "cld-front",
+        "cld-back",
+        "cld-api",
+        "cld-data",
+        "cld-devops",
+        "cld-automation",
+        "cld-debug",
+        "cld-pcsys"
+      ],
+      "status": "CONFIGURED"
+    },
+    "designer": {
+      "file": ".claude/agents/designer.md",
+      "description": "UI/UX, responsive/mobile layout and visual assets. Use for visual design, layout, brand application, image/video preparation.",
+      "tools": [
+        "Read",
+        "Edit",
+        "Write",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "model": "inherit",
+      "skills": [
+        "cld-design",
+        "cld-mobile",
+        "cld-image"
+      ],
+      "status": "CONFIGURED"
+    },
+    "auditor": {
+      "file": ".claude/agents/auditor.md",
+      "description": "Testing, QA, security, performance, accessibility, SEO and independent review. Use after implementation and before delivery.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "model": "inherit",
+      "skills": [
+        "cld-audit",
+        "cld-security",
+        "cld-qa",
+        "cld-test",
+        "cld-perf",
+        "cld-access",
+        "cld-seo",
+        "cld-review"
+      ],
+      "status": "CONFIGURED"
+    },
+    "manager": {
+      "file": ".claude/agents/manager.md",
+      "description": "Coordination, git, documentation, knowledge, cost and business analysis, backups and delivery reports. Use to orchestrate multi-step missions and produce owner reports.",
+      "tools": [
+        "Read",
+        "Edit",
+        "Write",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "model": "inherit",
+      "skills": [
+        "cld-master",
+        "cld-git",
+        "cld-document",
+        "cld-memory",
+        "cld-business",
+        "cld-money",
+        "cld-recovery"
+      ],
+      "status": "CONFIGURED"
+    }
+  },
+  "policy": "5 core agents; specialist skills assigned dynamically; no duplicate responsibilities"
+}

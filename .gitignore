@@ -1,2 +1,4 @@
 *.tmp
 __pycache__/
+.playwright-mcp/
+.claude/settings.local.json

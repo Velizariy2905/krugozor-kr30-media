@@ -1,0 +1,21 @@
+integration,mechanism,status,evidence
+Playwright (browser automation),stdio npx @playwright/mcp@0.0.86 via .claude/mcp/playwright.sh,INSTALLED AND VERIFIED,"initialize OK, 25 tools, browser_navigate OK; Claude Code asks owner to approve project MCP on first run"
+GitHub,gh CLI (REST) via proxy,ALREADY AVAILABLE,gh api repos/... returned Velizariy2905/krugozor-kr30-media
+Filesystem,native Read/Write/Edit/Glob/Grep,NOT NECESSARY,built-in tools cover it
+Context7,hosted HTTP MCP,REQUIRES OWNER APPROVAL,proxy 403 for mcp.context7.com; allowlist host
+Memory,Claude Code memory MCP,ALREADY AVAILABLE,memory_list/memory_write responded this session
+Search and research,WebSearch / web-fetch agent,ALREADY AVAILABLE,built-in
+Instagram Graph API,graph.facebook.com proxy-injected token,ALREADY AVAILABLE,used by publisher; not exercised here (no extra API calls)
+Figma,claude.ai connector / plugin,REQUIRES AUTHENTICATION,OAuth
+Notion,claude.ai connector / plugin,REQUIRES AUTHENTICATION,OAuth
+HubSpot,claude.ai connector / hubspot-sales plugin,REQUIRES AUTHENTICATION,OAuth
+Google Drive,claude.ai connector,REQUIRES AUTHENTICATION,OAuth
+Google Calendar,claude.ai connector,REQUIRES AUTHENTICATION,OAuth
+Gmail,claude.ai connector,REQUIRES AUTHENTICATION,OAuth; external communications also need approval
+PostgreSQL,psql CLI present,NOT NECESSARY,no database in this project; add per project
+SQLite,python sqlite3 3.53.1,NOT NECESSARY,no database in this project
+Redis,redis-cli present,NOT NECESSARY,no Redis in this project
+Supabase,plugin supabase,REQUIRES AUTHENTICATION,account token
+Cloudflare,plugin cloudflare,REQUIRES AUTHENTICATION,account token
+Docker,docker CLI 29.9.3,INCOMPATIBLE,CLI present but no daemon reachable in this cloud container
+Error monitoring,plugin sentry,REQUIRES AUTHENTICATION,Sentry OAuth

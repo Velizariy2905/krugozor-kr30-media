@@ -1,0 +1,85 @@
+{
+  "configured_in": ".claude/settings.json",
+  "hooks": [
+    {
+      "event": "PreToolUse",
+      "matcher": "Bash",
+      "script": ".claude/hooks/pre_bash_guard.sh",
+      "mode": "blocking (exit 2) on match; fail-open if tools missing",
+      "covers": [
+        "force-push and history rewrite",
+        "recursive delete of state/ media/ publisher/ .git",
+        "secret detection on git commit (detect-secrets, staged + -a files)",
+        "pre-commit validation"
+      ],
+      "tests": {
+        "force push": "blocked",
+        "force-with-lease": "allowed",
+        "rm -rf state/": "blocked",
+        "rm -r -f ./media": "blocked",
+        "rm -rf /tmp/x": "allowed",
+        "staged AWS key": "blocked",
+        "clean commit": "allowed",
+        "state commit": "allowed",
+        "heredoc body ignored": "allowed",
+        "push after heredoc": "blocked"
+      },
+      "latency_ms": {
+        "plain command": 14,
+        "git commit": "223-245"
+      }
+    },
+    {
+      "event": "PostToolUse",
+      "matcher": "Edit|Write|MultiEdit",
+      "script": ".claude/hooks/post_edit_quality.sh",
+      "mode": "report-only (exit 2 feeds findings back; never rewrites files)",
+      "covers": [
+        "formatting check (ruff format --check; prettier --check for ts/js/css/html/yaml)",
+        "linting (ruff errors, shellcheck)",
+        "configuration validation (JSON, JSONL)",
+        "secret detection in .env files"
+      ],
+      "tests": {
+        "unused import": "reported",
+        "invalid JSON": "reported",
+        "valid JSON": "clean",
+        "events.jsonl": "clean",
+        ".env token": "reported (value redacted)"
+      },
+      "latency_ms": {
+        "python file": "31-38"
+      },
+      "verified_live": "fired in this session on CLD01/scripts/gen_skills.py"
+    }
+  ],
+  "opt_in": [
+    {
+      "tool": "pre-commit",
+      ".file": ".pre-commit-config.yaml",
+      "checks": [
+        "detect-secrets",
+        "json-valid",
+        "ruff-errors",
+        "shellcheck"
+      ],
+      "result": "all Passed on --all-files",
+      "installed_in_git_hooks": false,
+      "reason": "must never block scheduled KR campaign state commits"
+    }
+  ],
+  "not_configured": {
+    "type checking on every edit": "pyright/tsc too slow per edit; run on demand via cld-test / LSP plugins give live diagnostics",
+    "test execution on every edit": "mock suite run on demand (cld-test); avoids recursive/slow hooks",
+    "dependency verification": "pip-audit / npm audit on demand (cld-security); no dependency manifests in this repo",
+    "documentation updates": "claude-md-management plugin + cld-document skill, on demand"
+  },
+  "inherited_global": [
+    "~/.claude/stop-hook-git-check.sh (environment-provided, untouched)"
+  ],
+  "test_suite": {
+    "script": "CLD01/scripts/test_hooks.sh",
+    "result": "19/19 PASS"
+  },
+  "verified_live": "post-edit hook fired on gen_skills.py; guard blocked a heredoc false positive (then fixed)"
+}
