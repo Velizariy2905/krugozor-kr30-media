@@ -1,0 +1,246 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  EDITOR
+}
+
+enum PublicationStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum PhotoStatus {
+  PROCESSING
+  READY
+  FAILED
+}
+
+enum PhotoPurpose {
+  PORTFOLIO
+  SITE
+}
+
+enum WatermarkPosition {
+  BOTTOM_RIGHT
+  BOTTOM_LEFT
+  CENTER
+  TOP_RIGHT
+  TOP_LEFT
+}
+
+enum InquiryStatus {
+  NEW
+  REVIEWED
+  REPLIED
+  CONFIRMED
+  CLOSED
+  ARCHIVED
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  passwordHash String
+  role         Role      @default(ADMIN)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  lastLoginAt  DateTime?
+  sessions     Session[]
+  auditLogs    AuditLog[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  userAgent String?
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
+  description String?
+  order       Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  projects    Project[]
+
+  @@index([order])
+}
+
+model Project {
+  id             String            @id @default(cuid())
+  title          String
+  slug           String            @unique
+  description    String?
+  categoryId     String?
+  category       Category?         @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  status         PublicationStatus @default(DRAFT)
+  featured       Boolean           @default(false)
+  order          Int               @default(0)
+  coverPhotoId   String?           @unique
+  coverPhoto     Photograph?       @relation("ProjectCover", fields: [coverPhotoId], references: [id], onDelete: SetNull)
+  photos         Photograph[]      @relation("ProjectPhotos")
+  isDemo         Boolean           @default(false)
+  seoTitle       String?
+  seoDescription String?
+  publishedAt    DateTime?
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  @@index([status, order])
+  @@index([featured])
+  @@index([categoryId])
+}
+
+model Photograph {
+  id                String            @id @default(cuid())
+  purpose           PhotoPurpose      @default(PORTFOLIO)
+  projectId         String?
+  project           Project?          @relation("ProjectPhotos", fields: [projectId], references: [id], onDelete: SetNull)
+  coverOf           Project?          @relation("ProjectCover")
+  /// Private storage key of the untouched original. Never exposed publicly.
+  originalKey       String            @unique
+  originalName      String
+  mimeType          String
+  sizeBytes         Int
+  sha256            String
+  width             Int
+  height            Int
+  title             String?
+  caption           String?
+  alt               String            @default("")
+  order             Int               @default(0)
+  status            PhotoStatus       @default(PROCESSING)
+  errorMessage      String?
+  watermarkEnabled  Boolean           @default(true)
+  /// Per-image override: { position, scale, opacity, marginX, marginY }
+  watermarkOverride Json?
+  derivativeVersion Int               @default(0)
+  /// Signature of watermark settings used for the current derivatives
+  derivativeSignature String?
+  cameraModel       String?
+  takenAt           DateTime?
+  isDemo            Boolean           @default(false)
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+  derivatives       ImageDerivative[]
+
+  @@index([projectId, order])
+  @@index([status])
+  @@index([purpose])
+}
+
+model ImageDerivative {
+  id           String     @id @default(cuid())
+  photographId String
+  photograph   Photograph @relation(fields: [photographId], references: [id], onDelete: Cascade)
+  width        Int
+  height       Int
+  format       String
+  /// Public storage key (served under /media/)
+  key          String     @unique
+  sizeBytes    Int
+  version      Int
+  watermarked  Boolean
+  createdAt    DateTime   @default(now())
+
+  @@index([photographId, version])
+}
+
+model Service {
+  id               String   @id @default(cuid())
+  slug             String   @unique
+  title            String
+  shortDescription String
+  description      String
+  icon             String   @default("camera")
+  order            Int      @default(0)
+  published        Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model Inquiry {
+  id                String        @id @default(cuid())
+  name              String
+  email             String
+  phone             String?
+  serviceType       String
+  preferredDate     String?
+  location          String?
+  budget            String?
+  message           String
+  privacyAccepted   Boolean
+  status            InquiryStatus @default(NEW)
+  adminNotes        String?
+  notificationSent  Boolean       @default(false)
+  notificationError String?
+  ipHash            String?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  @@index([status, createdAt])
+}
+
+model WatermarkConfiguration {
+  id               String            @id @default("global")
+  enabled          Boolean           @default(true)
+  position         WatermarkPosition @default(BOTTOM_RIGHT)
+  /// fraction of the photograph width
+  scale            Float             @default(0.12)
+  opacity          Float             @default(0.65)
+  /// fraction of the photograph width / height
+  marginX          Float             @default(0.025)
+  marginY          Float             @default(0.025)
+  adaptiveContrast Boolean           @default(true)
+  updatedAt        DateTime          @updatedAt
+}
+
+model SiteSettings {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+model SocialLink {
+  id        String   @id @default(cuid())
+  platform  String
+  label     String
+  url       String
+  order     Int      @default(0)
+  enabled   Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action     String
+  entityType String?
+  entityId   String?
+  details    Json?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([entityType, entityId])
+}

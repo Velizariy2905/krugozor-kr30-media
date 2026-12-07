@@ -1,0 +1,114 @@
+{
+  "at": "2026-12-07T10:14:06.587Z",
+  "base": "http://localhost:3000",
+  "results": [
+    [
+      "T01",
+      "Official brand name on all pages, no wrong variants",
+      "PASS",
+      ""
+    ],
+    [
+      "T02/T03",
+      "Homepage structure on desktop and mobile",
+      "PASS",
+      ""
+    ],
+    [
+      "T04",
+      "Logo assets load and render with size",
+      "PASS",
+      ""
+    ],
+    [
+      "T05",
+      "Portfolio category filtering",
+      "PASS",
+      ""
+    ],
+    [
+      "T06/T07",
+      "Project page and lightbox (keyboard + swipe)",
+      "PASS",
+      ""
+    ],
+    [
+      "T09",
+      "Unauthorised users cannot access administration",
+      "PASS",
+      ""
+    ],
+    [
+      "T08",
+      "Administrator authentication",
+      "PASS",
+      ""
+    ],
+    [
+      "T10",
+      "Single image upload",
+      "PASS",
+      ""
+    ],
+    [
+      "T11",
+      "Batch image upload",
+      "PASS",
+      ""
+    ],
+    [
+      "T20",
+      "Invalid uploads are rejected",
+      "PASS",
+      ""
+    ],
+    [
+      "T12/T13/T14/T25",
+      "Watermark applied; public URLs serve watermarked images",
+      "PASS",
+      ""
+    ],
+    [
+      "T15/T16",
+      "Original unchanged & never publicly accessible",
+      "PASS",
+      ""
+    ],
+    [
+      "T17/T18",
+      "Regeneration with new settings, no duplicates",
+      "PASS",
+      ""
+    ],
+    [
+      "T19",
+      "Contact form persists valid inquiries; validates invalid ones",
+      "PASS",
+      ""
+    ],
+    [
+      "T21",
+      "No horizontal overflow at required widths",
+      "PASS",
+      ""
+    ],
+    [
+      "T21b",
+      "Admin panel has no horizontal overflow on mobile",
+      "PASS",
+      ""
+    ],
+    [
+      "T22",
+      "SEO metadata present and unique",
+      "PASS",
+      ""
+    ],
+    [
+      "T24",
+      "No critical browser console errors",
+      "PASS",
+      ""
+    ]
+  ]
+}
