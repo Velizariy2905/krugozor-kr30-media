@@ -23,3 +23,4 @@
 {"ts": "2026-12-07T11:15:50+00:00", "id": "D07_IG_STORY", "event": "MISSED", "slot": "2026-12-06T16:30:00+00:00"}
 {"ts": "2026-12-07T11:15:50+00:00", "id": "D07_IG_REEL", "event": "MISSED", "slot": "2026-12-06T19:00:00+00:00"}
 {"ts": "2026-12-07T11:15:56+00:00", "id": "D08_IG_POST", "event": "CONTAINER_CREATED", "container": "17881513629594768"}
+{"ts": "2026-12-07T11:30:04+00:00", "id": "D08_IG_POST", "event": "PUBLISHED_VERIFIED", "media_id": "18138219064807749", "permalink": "https://www.instagram.com/p/DgpTMKCF3w0/"}
