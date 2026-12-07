@@ -10,3 +10,16 @@
 {"ts": "2026-12-02T16:30:05+00:00", "id": "D03_IG_STORY", "event": "PUBLISHED_VERIFIED", "media_id": "18140146135644652", "permalink": "https://www.instagram.com/stories/krugozor.eu/4043377468027349892"}
 {"ts": "2026-12-02T18:46:52+00:00", "id": "D03_IG_REEL", "event": "CONTAINER_CREATED", "container": "17880525801594768"}
 {"ts": "2026-12-02T19:00:09+00:00", "id": "D03_IG_REEL", "event": "PUBLISHED_VERIFIED", "media_id": "18152957791569138", "permalink": "https://www.instagram.com/reel/DgdO1kNshxH/"}
+{"ts": "2026-12-07T11:15:50+00:00", "id": "D04_IG_POST", "event": "MISSED", "slot": "2026-12-03T11:30:00+00:00"}
+{"ts": "2026-12-07T11:15:50+00:00", "id": "D04_IG_STORY", "event": "MISSED", "slot": "2026-12-03T16:30:00+00:00"}
+{"ts": "2026-12-07T11:15:50+00:00", "id": "D04_IG_REEL", "event": "MISSED", "slot": "2026-12-03T19:00:00+00:00"}
+{"ts": "2026-12-07T11:15:50+00:00", "id": "D05_IG_POST", "event": "MISSED", "slot": "2026-12-04T11:30:00+00:00"}
+{"ts": "2026-12-07T11:15:50+00:00", "id": "D05_IG_STORY", "event": "MISSED", "slot": "2026-12-04T16:30:00+00:00"}
+{"ts": "2026-12-07T11:15:50+00:00", "id": "D05_IG_REEL", "event": "MISSED", "slot": "2026-12-04T19:00:00+00:00"}
+{"ts": "2026-12-07T11:15:50+00:00", "id": "D06_IG_POST", "event": "MISSED", "slot": "2026-12-05T11:30:00+00:00"}
+{"ts": "2026-12-07T11:15:50+00:00", "id": "D06_IG_STORY", "event": "MISSED", "slot": "2026-12-05T16:30:00+00:00"}
+{"ts": "2026-12-07T11:15:50+00:00", "id": "D06_IG_REEL", "event": "MISSED", "slot": "2026-12-05T19:00:00+00:00"}
+{"ts": "2026-12-07T11:15:50+00:00", "id": "D07_IG_POST", "event": "MISSED", "slot": "2026-12-06T11:30:00+00:00"}
+{"ts": "2026-12-07T11:15:50+00:00", "id": "D07_IG_STORY", "event": "MISSED", "slot": "2026-12-06T16:30:00+00:00"}
+{"ts": "2026-12-07T11:15:50+00:00", "id": "D07_IG_REEL", "event": "MISSED", "slot": "2026-12-06T19:00:00+00:00"}
+{"ts": "2026-12-07T11:15:56+00:00", "id": "D08_IG_POST", "event": "CONTAINER_CREATED", "container": "17881513629594768"}

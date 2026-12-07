@@ -46,5 +46,53 @@
   "media_id": "18152957791569138",
   "permalink": "https://www.instagram.com/reel/DgdO1kNshxH/",
   "actual_utc": "2026-12-02T19:00:03+0000"
+ },
+ "D04_IG_POST": {
+  "status": "MISSED",
+  "attempts": 0
+ },
+ "D04_IG_STORY": {
+  "status": "MISSED",
+  "attempts": 0
+ },
+ "D04_IG_REEL": {
+  "status": "MISSED",
+  "attempts": 0
+ },
+ "D05_IG_POST": {
+  "status": "MISSED",
+  "attempts": 0
+ },
+ "D05_IG_STORY": {
+  "status": "MISSED",
+  "attempts": 0
+ },
+ "D05_IG_REEL": {
+  "status": "MISSED",
+  "attempts": 0
+ },
+ "D06_IG_POST": {
+  "status": "MISSED",
+  "attempts": 0
+ },
+ "D06_IG_STORY": {
+  "status": "MISSED",
+  "attempts": 0
+ },
+ "D06_IG_REEL": {
+  "status": "MISSED",
+  "attempts": 0
+ },
+ "D07_IG_POST": {
+  "status": "MISSED",
+  "attempts": 0
+ },
+ "D07_IG_STORY": {
+  "status": "MISSED",
+  "attempts": 0
+ },
+ "D07_IG_REEL": {
+  "status": "MISSED",
+  "attempts": 0
  }
 }
