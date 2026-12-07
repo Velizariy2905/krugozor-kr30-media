@@ -1,0 +1,51 @@
+{
+ "date": "2026-12-07",
+ "collected_utc": "2026-12-07T20:36:53+00:00",
+ "items": [
+  {
+   "id": "D08_IG_POST",
+   "media_id": "18138219064807749",
+   "reach": 2,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "saved": 0,
+   "total_interactions": 0,
+   "views": 8
+  },
+  {
+   "id": "D08_IG_STORY",
+   "media_id": "18127280555516634",
+   "reach": null,
+   "unavailable": [
+    "reach",
+    "replies",
+    "shares",
+    "total_interactions",
+    "views",
+    "navigation"
+   ],
+   "replies": null,
+   "shares": null,
+   "total_interactions": null,
+   "views": null,
+   "navigation": null
+  }
+ ],
+ "account": {
+  "reach": 4,
+  "profile_views": 4,
+  "follows_and_unfollows": null,
+  "website_clicks": 0,
+  "accounts_engaged": 1,
+  "reach_by_follow_type": {
+   "NON_FOLLOWER": 2,
+   "FOLLOWER": 2
+  },
+  "reach_by_media_product_type": {
+   "REEL": 2,
+   "POST": 2,
+   "STORY": 1
+  }
+ }
+}
