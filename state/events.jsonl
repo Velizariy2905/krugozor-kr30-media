@@ -27,3 +27,5 @@
 {"ts": "2026-12-07T16:15:48+00:00", "id": "D08_IG_STORY", "event": "CONTAINER_CREATED", "container": "17881581315594768"}
 {"ts": "2026-12-07T16:30:05+00:00", "id": "D08_IG_STORY", "event": "PUBLISHED_VERIFIED", "media_id": "18127280555516634", "permalink": "https://www.instagram.com/stories/krugozor.eu/4047001083355958877"}
 {"ts": "2026-12-07T20:36:43+00:00", "id": "D08_IG_REEL", "event": "MISSED", "slot": "2026-12-07T19:00:00+00:00"}
+{"ts": "2026-12-08T11:15:40+00:00", "id": "D09_IG_POST", "event": "CONTAINER_CREATED", "container": "17881741179594768"}
+{"ts": "2026-12-08T11:30:04+00:00", "id": "D09_IG_POST", "event": "PUBLISHED_VERIFIED", "media_id": "17917891287285993", "permalink": "https://www.instagram.com/p/Dgr39TcDHga/"}

@@ -114,5 +114,13 @@
  "D08_IG_REEL": {
   "status": "MISSED",
   "attempts": 0
+ },
+ "D09_IG_POST": {
+  "status": "VERIFIED",
+  "attempts": 1,
+  "container_id": "17881741179594768",
+  "media_id": "17917891287285993",
+  "permalink": "https://www.instagram.com/p/Dgr39TcDHga/",
+  "actual_utc": "2026-12-08T11:30:01+0000"
  }
 }
