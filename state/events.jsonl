@@ -33,3 +33,5 @@
 {"ts": "2026-12-08T16:30:05+00:00", "id": "D09_IG_STORY", "event": "PUBLISHED_VERIFIED", "media_id": "18113917685290123", "permalink": "https://www.instagram.com/stories/krugozor.eu/4047725843158177347"}
 {"ts": "2026-12-08T18:46:27+00:00", "id": "D09_IG_REEL", "event": "CONTAINER_CREATED", "container": "17881841988594768"}
 {"ts": "2026-12-08T19:00:12+00:00", "id": "D09_IG_REEL", "event": "PUBLISHED_VERIFIED", "media_id": "18352424941282663", "permalink": "https://www.instagram.com/reel/DgsrorbutY-/"}
+{"ts": "2026-12-09T11:15:42+00:00", "id": "D10_IG_POST", "event": "CONTAINER_CREATED", "container": "17881993659594768"}
+{"ts": "2026-12-09T11:30:04+00:00", "id": "D10_IG_POST", "event": "PUBLISHED_VERIFIED", "media_id": "18021398261971252", "permalink": "https://www.instagram.com/p/DgucwaNl6vY/"}
