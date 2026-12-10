@@ -41,3 +41,5 @@
 {"ts": "2026-12-09T19:00:08+00:00", "id": "D10_IG_REEL", "event": "PUBLISHED_VERIFIED", "media_id": "18665667919044136", "permalink": "https://www.instagram.com/reel/DgvQRPlSKVG/"}
 {"ts": "2026-12-10T11:15:41+00:00", "id": "D11_IG_POST", "event": "CONTAINER_CREATED", "container": "17882240202594768"}
 {"ts": "2026-12-10T11:30:04+00:00", "id": "D11_IG_POST", "event": "PUBLISHED_VERIFIED", "media_id": "18145436605615583", "permalink": "https://www.instagram.com/p/DgxBjKvjdaE/"}
+{"ts": "2026-12-10T16:15:41+00:00", "id": "D11_IG_STORY", "event": "CONTAINER_CREATED", "container": "17882306802594768"}
+{"ts": "2026-12-10T16:30:03+00:00", "id": "D11_IG_STORY", "event": "PUBLISHED_VERIFIED", "media_id": "18119270576122843", "permalink": "https://www.instagram.com/stories/krugozor.eu/4049175348498195262"}
